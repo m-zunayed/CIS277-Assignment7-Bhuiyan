@@ -1,0 +1,7 @@
+directory_demo
+directory_demo.exe
+student_tests
+student_tests.exe
+*.o
+*.dSYM/
+.DS_Store
