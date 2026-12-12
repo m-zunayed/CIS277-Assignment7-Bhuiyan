@@ -47,3 +47,44 @@ Predicted room ID order:
 Cafeteria should come first and Tutoring should come last. Since both IDs 31 and 10 have the location name Library, ID 10 should appear before ID 31.
 
 For n room records, I expect merge sort to use O(n log n) record comparisons in the worst case. The scratch vector will require O(n) extra record storage, and the recursive calls will use O(log n) stack space.
+
+## Tests and Results
+
+I compiled both the demonstration program and the student tests using C++23 with `-Wall -Wextra -pedantic`. Both compiled without errors or warnings.
+
+### Campus Directory Demonstration
+
+I ran the five-record example from the assignment.
+
+The original room ID order was 24, 31, 17, 10, 11.
+
+| Position | Expected Record | Actual Record | Result |
+|---|---|---|---|
+| 1 | (11, Cafeteria) | (11, Cafeteria) | PASS |
+| 2 | (24, Computer Lab) | (24, Computer Lab) | PASS |
+| 3 | (10, Library) | (10, Library) | PASS |
+| 4 | (31, Library) | (31, Library) | PASS |
+| 5 | (17, Tutoring) | (17, Tutoring) | PASS |
+
+The actual output matched my initial prediction. All five records were preserved, and ID 10 appeared before ID 31 because both records have the location name Library.
+
+### Student Tests
+
+Each student test checks the number of records and compares both the room ID and location name of every record with the expected result.
+
+| Test Case | Input | Expected Result | Actual Result | Result |
+|---|---|---|---|---|
+| Campus directory example | (24, Computer Lab), (31, Library), (17, Tutoring), (10, Library), (11, Cafeteria) | (11, Cafeteria), (24, Computer Lab), (10, Library), (31, Library), (17, Tutoring) | (11, Cafeteria), (24, Computer Lab), (10, Library), (31, Library), (17, Tutoring) | PASS |
+| Empty vector | Empty | Empty | Empty | PASS |
+| One room | (15, Office) | (15, Office) | (15, Office) | PASS |
+| Already sorted | (8, Advising), (3, Library), (6, Library), (2, Office) | (8, Advising), (3, Library), (6, Library), (2, Office) | (8, Advising), (3, Library), (6, Library), (2, Office) | PASS |
+| Reverse sorted | (2, Office), (6, Library), (3, Library), (8, Advising) | (8, Advising), (3, Library), (6, Library), (2, Office) | (8, Advising), (3, Library), (6, Library), (2, Office) | PASS |
+| Empty location and ID zero | (7, Library), (4, ""), (0, Entrance), (2, "") | (2, ""), (4, ""), (0, Entrance), (7, Library) | (2, ""), (4, ""), (0, Entrance), (7, Library) | PASS |
+| Same location, different IDs | (20, Lab), (3, Lab), (11, Lab), (2, Lab) | (2, Lab), (3, Lab), (11, Lab), (20, Lab) | (2, Lab), (3, Lab), (11, Lab), (20, Lab) | PASS |
+| Case-sensitive names and prefixes | (5, lab), (9, Lab West), (4, Lab), (8, LAB) | (8, LAB), (4, Lab), (9, Lab West), (5, lab) | (8, LAB), (4, Lab), (9, Lab West), (5, lab) | PASS |
+
+All 8 student tests passed.
+
+For my changed-input case, I used two records with empty location names and a record with ID zero and the location name Entrance. I expected the empty names to come first, with ID 2 before ID 4. I also expected ID 0 to come after them because location is compared before room ID.
+
+The expected order was 2, 4, 0, 7, and the actual result matched it. This showed that the empty names and ID zero were handled correctly without losing or changing any records.
